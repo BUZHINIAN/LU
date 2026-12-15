@@ -1,0 +1,76 @@
+{
+  "epochs": 120,
+  "folds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "seeds": [
+    42,
+    2026,
+    3407
+  ],
+  "mode": "both",
+  "protocol": {
+    "name": "LU-SWDNet paired frozen-feature head study",
+    "version": "v1",
+    "epochs": 120,
+    "batch_size": 64,
+    "seeds": [
+      42,
+      2026,
+      3407
+    ],
+    "outer_folds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "inner_rule": "inner holdout fold = outer fold % 5 + 1",
+    "loss": "group-weighted Smooth L1",
+    "lambda_grid": [
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1,
+      10,
+      100
+    ],
+    "selection": "equal-condition and equal-thickness inner validation MAE",
+    "prior": "zero mean, Gaussian on RMS-scaled 8D frozen features",
+    "group_weight": "nominal .25, 96 variants share .75; each thickness weight sum 1",
+    "sigma_floor": 0.0001,
+    "interval": "Gaussian weighted generalized predictive posterior, 95%, inner validation sigma",
+    "notes": [
+      "One epoch traverses every training row",
+      "Outer CV not fresh blind test",
+      "Ridge and Bayesian means identical by design",
+      "Five reserved thicknesses and raw experimental signals unused",
+      "Posterior conditional on fitted encoder and cubic baseline; ignores their uncertainty",
+      "Group weighting is a heuristic for correlated augmentations, coverage must be checked"
+    ]
+  },
+  "python": "3.9.13",
+  "torch": "2.5.1+cu121",
+  "numpy": "1.23.5",
+  "device": "cpu",
+  "data_sha256": "8779e8d6e2cd8a9dda3666466579f853edea5b63662462145f7a9e8de85984f6",
+  "code_sha256": {
+    "experiments\\small_sample_heads\\train.py": "0d671444d6c3404970b3e743f389899ae904e959c8cfbc8ed6a799aeb912f6a7",
+    "experiments\\small_sample_heads\\protocol.json": "e5c3b9e83e50be366d8241afa5075f831f2f53bef17758baaab221175430ce8f",
+    "src\\lu_swdnet\\__init__.py": "efb30bb4d0f425af4b3285cede887c2f06a887c0407b3d606a4f2947ca74ea36",
+    "src\\lu_swdnet\\features.py": "aef7daa204094149d8105713b512ec015e6b22e48df0965c30d8eecbe2394506",
+    "src\\lu_swdnet\\heads.py": "8e8c586e262b9e52a7b99f7cd26051546396f506312df22c485fac64dee7fbf3",
+    "src\\lu_swdnet\\model.py": "9dafddadad82d5fa6b5821ec48f16c9d328f13f8452f5d60ccb6b053fb11e4bc"
+  },
+  "status": "completed",
+  "elapsed_seconds": 84.29554224014282,
+  "rows": 5100
+}

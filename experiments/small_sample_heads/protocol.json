@@ -1,0 +1,44 @@
+{
+  "name": "LU-SWDNet paired frozen-feature head study",
+  "version": "v1",
+  "epochs": 120,
+  "batch_size": 64,
+  "seeds": [
+    42,
+    2026,
+    3407
+  ],
+  "outer_folds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "inner_rule": "inner holdout fold = outer fold % 5 + 1",
+  "loss": "group-weighted Smooth L1",
+  "lambda_grid": [
+    0.000001,
+    0.00001,
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1,
+    10,
+    100
+  ],
+  "selection": "equal-condition and equal-thickness inner validation MAE",
+  "prior": "zero mean, Gaussian on RMS-scaled 8D frozen features",
+  "group_weight": "nominal .25, 96 variants share .75; each thickness weight sum 1",
+  "sigma_floor": 0.0001,
+  "interval": "Gaussian weighted generalized predictive posterior, 95%, inner validation sigma",
+  "notes": [
+    "One epoch traverses every training row",
+    "Outer CV not fresh blind test",
+    "Ridge and Bayesian means identical by design",
+    "Five reserved thicknesses and raw experimental signals unused",
+    "Posterior conditional on fitted encoder and cubic baseline; ignores their uncertainty",
+    "Group weighting is a heuristic for correlated augmentations, coverage must be checked"
+  ]
+}

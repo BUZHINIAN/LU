@@ -1,0 +1,16 @@
+{
+  "font": "C:\\Windows\\Fonts\\times.ttf",
+  "curves": 15,
+  "epochs": 120,
+  "first_train_loss": 0.4232695340204451,
+  "last_train_loss": 0.1934140493585426,
+  "first_validation_loss": 0.4703194697619742,
+  "last_validation_loss": 0.21292378344487206,
+  "last20_train_loss": 0.19422885516249017,
+  "last20_validation_loss": 0.2136171712129601,
+  "caveats": [
+    "Figures show encoder training, Gaussian head is solved analytically.",
+    "Fold results share training data; seed SD is not a confidence interval for population accuracy.",
+    "Coverage is conditional and tested on correlated augmentations, not on experimental thickness labels."
+  ]
+}

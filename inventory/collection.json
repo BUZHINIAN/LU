@@ -1,0 +1,17 @@
+{
+  "source_roots": [
+    "04_机器学习",
+    "研究归档_20261213/models",
+    "研究归档_20261213/earlier",
+    "研究归档_20261213/SAW-PRNet",
+    "研究归档_20261213/LU-SWDNet_逻辑框架_20261215",
+    "AlSi_20um_20261214/source",
+    "work_network_template_20261210",
+    "05_论文/图表/XGBoost结构图",
+    "正文整合_20261210/第五章_反演核查_20261213",
+    "研究归档_20261213/sources/第五章_反演核查_20261213"
+  ],
+  "source_files": 194,
+  "external_assets": 795,
+  "policy": "Verified copies; original files preserved. Historical scripts retain original path assumptions."
+}
