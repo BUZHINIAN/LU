@@ -1,6 +1,6 @@
-# Environment verified locally: Python 3.10, torch 2.5.1+cu121, numpy 1.23.5, scipy 1.10.1.
-numpy>=1.23
-scipy>=1.10
-torch>=2.0
-matplotlib>=3.7
-
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+torch==2.6.0+cu124
+h5py==3.16.0
+matplotlib==3.11.2
